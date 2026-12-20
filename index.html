@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <title>PixelReplay — Pixel Art Studio</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">CREATIVE STUDIO / 001</p>
+        <h1>Pixel<span>Replay</span></h1>
+        <p class="subtitle">Make it pixel by pixel. Replay it stroke by stroke.</p>
+      </div>
+      <div class="save-status" id="save-status" aria-live="polite">All changes saved</div>
+    </header>
+
+    <section class="workspace">
+      <aside class="panel tools-panel">
+        <h2>Tools</h2>
+        <div class="tool-buttons">
+          <button class="tool active" id="paint-tool" type="button" aria-pressed="true">✎ <span>Paint</span></button>
+          <button class="tool" id="eraser-tool" type="button" aria-pressed="false">⌫ <span>Eraser</span></button>
+        </div>
+
+        <h2>Colours</h2>
+        <div class="palette" id="palette" aria-label="Colour palette">
+          <button class="swatch selected" type="button" data-color="#111827" style="--swatch:#111827" aria-label="Black"></button>
+          <button class="swatch" type="button" data-color="#ef4444" style="--swatch:#ef4444" aria-label="Red"></button>
+          <button class="swatch" type="button" data-color="#f97316" style="--swatch:#f97316" aria-label="Orange"></button>
+          <button class="swatch" type="button" data-color="#eab308" style="--swatch:#eab308" aria-label="Yellow"></button>
+          <button class="swatch" type="button" data-color="#22c55e" style="--swatch:#22c55e" aria-label="Green"></button>
+          <button class="swatch" type="button" data-color="#06b6d4" style="--swatch:#06b6d4" aria-label="Cyan"></button>
+          <button class="swatch" type="button" data-color="#3b82f6" style="--swatch:#3b82f6" aria-label="Blue"></button>
+          <button class="swatch" type="button" data-color="#a855f7" style="--swatch:#a855f7" aria-label="Purple"></button>
+          <button class="swatch" type="button" data-color="#ec4899" style="--swatch:#ec4899" aria-label="Pink"></button>
+          <button class="swatch" type="button" data-color="#ffffff" style="--swatch:#ffffff" aria-label="White"></button>
+        </div>
+        <label class="custom-label" for="custom-color">Custom colour</label>
+        <input id="custom-color" type="color" value="#111827">
+
+        <div class="tip">
+          <strong>Quick tip</strong>
+          <p>Click or drag across the grid to paint. Each drag is one undoable stroke.</p>
+        </div>
+      </aside>
+
+      <section class="panel canvas-panel">
+        <div class="canvas-heading">
+          <div><h2>Your canvas</h2><p>16 × 16 pixels · 256 cells</p></div>
+          <span class="live-dot">READY</span>
+        </div>
+        <div id="pixel-grid" class="pixel-grid" role="grid" aria-label="16 by 16 pixel art grid"></div>
+        <div class="canvas-footer">
+          <span id="pixel-count">0 coloured pixels</span>
+          <span id="selected-colour">#111827</span>
+        </div>
+      </section>
+
+      <aside class="panel actions-panel">
+        <h2>History</h2>
+        <div class="button-stack">
+          <button id="undo-btn" class="secondary" type="button">↶ Undo <kbd>Ctrl Z</kbd></button>
+          <button id="redo-btn" class="secondary" type="button">↷ Redo <kbd>Ctrl Y</kbd></button>
+          <button id="clear-btn" class="danger" type="button">Clear board</button>
+        </div>
+        <div class="divider"></div>
+        <h2>Time-lapse replay</h2>
+        <p class="panel-copy">Watch your artwork rebuild from the first stroke.</p>
+        <label for="speed-select">Playback speed</label>
+        <select id="speed-select">
+          <option value="1">1× · Normal</option>
+          <option value="2">2× · Fast</option>
+          <option value="4">4× · Fastest</option>
+        </select>
+        <div class="button-stack replay-buttons">
+          <button id="replay-btn" class="primary" type="button">▶ Replay artwork</button>
+          <button id="stop-btn" class="secondary" type="button" disabled>■ Stop replay</button>
+        </div>
+        <p id="replay-status" class="replay-status" aria-live="polite">Ready to replay.</p>
+        <p class="shortcut-note">Shortcuts: Ctrl + Z undo · Ctrl + Y redo</p>
+      </aside>
+    </section>
+    <footer>PIXELREPLAY STUDIO <span>·</span> Built with HTML, CSS &amp; Vanilla JavaScript</footer>
+  </main>
+</body>
+</html>
